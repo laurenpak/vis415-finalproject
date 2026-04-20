@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lauren's itunes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="itunes_logo.png" type="image/jpeg" />
+  </head>
+  <body>
+    <!-- ══════════ TOP CHROME BAR ══════════ -->
+    <div id="top-bar">
+      <div class="top-bar-left">
+        <div class="transport">
+          <button class="btn-transport" id="btn-prev" title="previous">
+            &#9664;&#9664;
+          </button>
+          <button class="btn-transport play-pause" id="btn-play" title="play">
+            &#9654;
+          </button>
+          <button class="btn-transport" id="btn-next" title="next">
+            &#9654;&#9654;
+          </button>
+        </div>
+        <div class="volume-wrap">
+          <span class="vol-icon">&#128264;</span>
+          <div class="volume-track" id="volume-track">
+            <div class="volume-fill" id="volume-fill"></div>
+          </div>
+          <span class="vol-icon">&#128266;</span>
+        </div>
+      </div>
+
+      <div class="now-playing">
+        <div class="now-playing-box">
+          <div class="np-art" id="np-art">
+            <span id="np-art-placeholder">&#127925;</span>
+            <img id="np-art-img" src="" alt="" />
+          </div>
+          <div class="np-center">
+            <div class="np-title" id="np-title"></div>
+            <div class="np-artist" id="np-artist"></div>
+            <div
+              class="np-progress-row"
+              id="np-progress-row"
+              style="display: none"
+            >
+              <span class="time-label" id="np-time-current">0:00</span>
+              <div class="progress-track" id="np-progress-track">
+                <div class="progress-fill" id="np-progress-fill"></div>
+              </div>
+              <span class="time-label right" id="np-time-remaining">-0:00</span>
+              <span class="np-shuffle">&#8646;</span>
+            </div>
+          </div>
+          <div class="np-right">
+            <div class="np-arrow up">&#9650;</div>
+            <div class="np-arrow">&#9660;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-box" type="text" placeholder="Search Library" />
+      </div>
+    </div>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <div id="main">
+      <!-- SIDEBAR -->
+      <div id="sidebar">
+        <div class="sidebar-scroll">
+          <div class="sidebar-section-label">Library</div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#127925;</span> Music
+          </div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#127916;</span> Movies
+            <span class="sidebar-badge">20</span>
+          </div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#128250;</span> TV Shows
+            <span class="sidebar-badge">60</span>
+          </div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#128218;</span> Books
+          </div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#128241;</span> Apps
+            <span class="sidebar-badge">25</span>
+          </div>
+
+          <div class="sidebar-section-label">Store</div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">🛍️</span> iTunes Store
+          </div>
+          <div class="sidebar-item">
+            <span class="sidebar-icon">&#128722;</span> Purchased
+          </div>
+
+          <div class="sidebar-section-label">Playlists</div>
+          <div class="sidebar-item playlist-item" data-playlist="And in this moment, I swear, we are infinite">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">And in this moment, I swear, we are infinite</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="Junior Fall">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">Junior Fall</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="home for break">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">home for break</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="art sessions">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">art sessions</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="언니">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">언니</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="Junior Spring">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">Junior Spring</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="san francisco">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">san francisco</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="new york city">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">new york city</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="Summer">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">Summer</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="sophomore spring">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">sophomore spring</span>
+          </div>
+          <div class="sidebar-item playlist-item" data-playlist="Katey">
+            <span class="sidebar-icon">&#127925;</span><span class="sidebar-label">Katey</span>
+          </div>
+          <!-- <div class="sidebar-item playlist-item" data-playlist="snow!">
+            <span class="sidebar-icon">&#127925;</span> snow!
+          </div> -->
+        </div>
+        <div id="sidebar-footer">
+          <button class="sidebar-footer-btn">+</button>
+          <span class="sidebar-footer-right">&#9881;</span>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div id="content">
+        <div id="empty-state">
+          <p>pick a playlist</p>
+        </div>
+
+        <div
+          id="playlist-view"
+          style="
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+          "
+        >
+          <div id="playlist-header">
+            <div class="playlist-title-bar">
+              <div class="playlist-title-row">
+                <span id="playlist-name">playlist name</span>
+                <span id="playlist-play-btn" class="playlist-play-btn"
+                  >&#9654;</span
+                >
+                <span class="shuffle-icon">&#8646;</span>
+              </div>
+              <div class="playlist-meta" id="playlist-meta"></div>
+            </div>
+          </div>
+
+          <div id="col-header">
+            <span class="col-h"></span>
+            <span class="col-h"></span>
+            <span class="col-h sorted">Name</span>
+            <span class="col-h" style="text-align: right">Time</span>
+            <span class="col-h">Artist</span>
+            <span class="col-h">Album</span>
+            <span class="col-h"></span>
+          </div>
+
+          <div id="song-list"></div>
+
+          <div id="status-bar"></div>
+        </div>
+      </div>
+      <!-- /content -->
+    </div>
+    <!-- /main -->
+
+    <!-- ── ALBUM ARTWORK ── -->
+    <div id="album-art-container">
+      <div id="album-art-placeholder">&#127925;</div>
+      <img id="album-art-img" src="" alt="" />
+    </div>
+
+    <!-- ── INFO POPUP ── -->
+    <div id="info-popup">
+      <div class="info-header">
+        <div class="info-art" id="info-art">
+          <span id="info-art-placeholder">🎵</span>
+          <img id="info-art-img" src="" alt="" />
+        </div>
+        <div class="info-header-text">
+          <div class="info-song-title" id="info-song-title">Song</div>
+          <div class="info-song-sub" id="info-song-sub1">Artist</div>
+          <div class="info-song-sub" id="info-song-sub2">Album</div>
+        </div>
+      </div>
+      <div class="info-tabs">
+        <div class="info-tab active">Photos</div>
+        <div class="info-tab">Details</div>
+        <div class="info-tab">Lyrics</div>
+        <div class="info-tab">Artwork</div>
+        <div class="info-tab">Options</div>
+        <!-- <div class="info-tab">Sorting</div> -->
+        <div class="info-tab">File</div>
+      </div>
+      <!-- Photos panel -->
+      <div class="info-body info-panel active" data-panel="Photos">
+        <div id="slideshow-container"></div>
+      </div>
+
+      <!-- Details panel -->
+      <div class="info-body info-panel" data-panel="Details">
+        <div class="info-field">
+          <label class="info-label">song name</label>
+          <input class="info-value" id="info-field-name" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">artist</label>
+          <input class="info-value" id="info-field-artist" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">album</label>
+          <input class="info-value" id="info-field-album" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">location</label>
+          <input class="info-value" id="info-field-location" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">date</label>
+          <input class="info-value" id="info-field-date" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">year</label>
+          <input class="info-value" id="info-field-year" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">album artist</label>
+          <input class="info-value" id="info-field-albumartist" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">genre</label>
+          <input class="info-value" id="info-field-genre" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">composer</label>
+          <input class="info-value" id="info-field-composer" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">track</label>
+          <input class="info-value" id="info-field-track" type="text" />
+        </div>
+        <div class="info-field">
+          <label class="info-label">comments</label>
+          <input class="info-value" id="info-field-comments" type="text" />
+        </div>
+      </div>
+
+      <!-- Placeholder panels -->
+      <div class="info-body info-panel" data-panel="Artwork">
+        <div id="artwork-panel-container">
+          <span id="artwork-panel-placeholder">&#127925;</span>
+          <img id="artwork-panel-img" src="" alt="" />
+        </div>
+      </div>
+      <div class="info-body info-panel" data-panel="Lyrics" id="lyrics-panel"></div>
+      <div class="info-body info-panel" data-panel="Options"></div>
+      <div class="info-body info-panel" data-panel="File"></div>
+      <div class="info-footer">
+        <button class="info-btn">Add Field</button>
+        <div class="info-spacer"></div>
+        <div class="info-footer-nav">
+          <button class="info-btn nav" id="ss-prev">&#8592;</button>
+          <span class="slideshow-counter" id="ss-counter"></span>
+          <button class="info-btn nav" id="ss-next">&#8594;</button>
+        </div>
+        <button class="info-btn" onclick="closeInfoPopup()">Cancel</button>
+        <button class="info-btn primary" onclick="closeInfoPopup()">OK</button>
+      </div>
+    </div>
+
+    <!-- ── FULLSCREEN OVERLAY ── -->
+    <div id="fullscreen-overlay">
+      <button id="fs-exit">&#10005;</button>
+      <img id="fs-img" src="" alt="" />
+      <div id="fs-controls">
+        <button class="fs-btn" id="fs-prev">&#8592;</button>
+        <span id="fs-counter"></span>
+        <button class="fs-btn" id="fs-next">&#8594;</button>
+      </div>
+    </div>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
